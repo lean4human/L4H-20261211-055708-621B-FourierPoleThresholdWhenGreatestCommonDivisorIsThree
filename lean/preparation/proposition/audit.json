@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The strict upper bound on the shift forces positive dimension and makes the cyclic index type well defined.",
+      "clause": "parameters",
+      "conclusion": "The greatest-parameter assertion applies to each pair of natural numbers meeting the three restrictions.",
+      "definitions": "The natural-number greatest common divisor is taken on the dimension and shift as in Conjectures Two and Three.",
+      "dependencies": "The Lean instance for nonzero dimension follows from the strict inequality already present in the source family.",
+      "hypotheses": "The shift is at least one and smaller than the dimension, with greatest common divisor equal to three.",
+      "nonvacuity": "The admissible pair with dimension six and shift three satisfies the range and greatest-common-divisor conditions.",
+      "quantifiers": "Every natural dimension and shift in the original family is universally quantified before the coefficient pair is chosen.",
+      "scope_and_credit": "This domain comes from Equation Three on page one combined with the opening condition of Conjecture Two on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first coordinate has phase one, and all later coordinates, including the last, use the same exponential rule.",
+      "clause": "fourier-modes",
+      "conclusion": "Evaluating the Lean Fourier function at mode one and mode two yields the two vectors entering the linear combination.",
+      "definitions": "Multiplying the primitive root of unity exponent by the dimension divided by three gives the phase used by the complex exponential, with normalization by the real square root of the dimension.",
+      "dependencies": "The definition uses Mathlib’s real square root and complex exponential with explicit real and natural number casts.",
+      "hypotheses": "The dimension is positive and divisible by three, so the paper’s integer mode powers and the exponential coordinates describe the same entries.",
+      "nonvacuity": "The least admissible dimension is six and both normalized modes have a nonzero zeroth coordinate in this dimension.",
+      "quantifiers": "For each admissible dimension all coordinates are indexed by residues from zero through the dimension minus one, with modes one and two.",
+      "scope_and_credit": "Equations Ten and Eleven on page three credit the two Fourier modes in the form used by the authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pair of zero coefficients is excluded by normalization, and either coefficient individually may vanish.",
+      "clause": "pure-direction",
+      "conclusion": "The universal threshold conclusion holds separately for every normalized coefficient pair in the two pole branches.",
+      "definitions": "The square of each complex norm is its squared modulus, and the weighted sum uses the two previously defined modes.",
+      "dependencies": "This condition uses the complex norm and the Fourier linear combination fixed by the same target.",
+      "hypotheses": "Both squared moduli sum to one and the disjunction requires respectively that either the first or the second coefficient vanish.",
+      "nonvacuity": "At dimension six and shift three, taking one coefficient to be one and the other zero gives a witness for either allowed branch.",
+      "quantifiers": "The statement quantifies universally over two complex coefficients, including all unit phases of either remaining coefficient.",
+      "scope_and_credit": "Equation Twelve on page three and Equation Thirty-Five on page seven explicitly hand down the zero-coefficient condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Modular addition sends the last basis vector to the first, and the projection sends every off-diagonal entry to zero.",
+      "clause": "shift-and-diagonal",
+      "conclusion": "Multiplication by the shift sends each basis column to the next one, and the projection gives the diagonal term of the map family.",
+      "definitions": "The matrix entry is one for a row immediately after the column in cyclic order, and diagonal projection retains the original diagonal entries.",
+      "dependencies": "Finite modular indices and the Mathlib diagonal constructor supply the two operations directly in the target.",
+      "hypotheses": "The ambient scalar field is complex and the index dimension is positive by the initial range condition.",
+      "nonvacuity": "At dimension six the fifth zero-based basis vector shifts to the zeroth, exhibiting the wrap in an admissible case.",
+      "quantifiers": "The shift entry is defined at every ordered pair of residue indices, and the diagonal projection applies to every square input matrix.",
+      "scope_and_credit": "The frozen definitions follow Equations Four and Five on page two. The numbered shift definition fixes the cyclic convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first and last shift powers are both included, with modular arithmetic at any cyclic index boundary.",
+      "clause": "positive-map-family",
+      "conclusion": "The result is the unperturbed map used in the admissibility test of the final greatest-parameter clause.",
+      "definitions": "The unshifted diagonal is scaled by the dimension minus the shift. Each conjugated matrix is projected to the diagonal and the original matrix is subtracted.",
+      "dependencies": "The Lean expression uses matrix power, multiplication and conjugate transpose before applying diagonal projection.",
+      "hypotheses": "The natural shift parameter lies between one and the dimension minus one and the conjugating matrix is the defined cyclic shift.",
+      "nonvacuity": "The pair with dimension six and shift three yields the three positive powers of the stated shift matrix.",
+      "quantifiers": "For every eligible pair and input matrix the finite sum runs over each positive shift power up to and including the shift parameter.",
+      "scope_and_credit": "Equation Three on page one fixes the signs and order of operations, with the shift convention from Equation Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The outer product is defined in both pure branches and a global unit phase leaves all its entries invariant.",
+      "clause": "hadamard-term",
+      "conclusion": "The term multiplied by the real subtraction parameter is the entrywise Hadamard map determined by the chosen direction.",
+      "definitions": "The vector outer product uses the conjugate of the second entry. Its matrix entries multiply the input entries separately.",
+      "dependencies": "The source outer product and Hadamard product are represented by Mathlib’s vector outer product, star and Hadamard matrix operation.",
+      "hypotheses": "The coefficient assumption makes the input Fourier vector a unit vector, so the outer product is the paper’s rank one projector.",
+      "nonvacuity": "In each normalized branch the zeroth Fourier coordinate has positive modulus, giving a nonzero diagonal entry of the projector.",
+      "quantifiers": "For each coefficient pair the same map of the input matrix is used for every tested nonnegative parameter.",
+      "scope_and_credit": "Equation Six on page two defines the projector and the Hadamard map used in Equation Eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantified condition covers zero, singular and positive definite inputs because the input cone is closed under these cases.",
+      "clause": "positivity-test",
+      "conclusion": "The implication expresses preservation of the positive cone for the subtraction map at the chosen coefficient.",
+      "definitions": "A candidate preserves positivity when the matrix of the unperturbed map minus the scaled Hadamard term is positive semidefinite.",
+      "dependencies": "Mathlib’s matrix positive semidefinite predicate expresses the source cone, and the parameter is cast to a complex scalar for scaling.",
+      "hypotheses": "An input matrix is subject to the output requirement whenever it satisfies the positive semidefinite assumption.",
+      "nonvacuity": "The identity matrix is a positive semidefinite input in every admissible dimension, so the premise can be satisfied.",
+      "quantifiers": "For each nonnegative candidate parameter the target tests every positive semidefinite complex input matrix of the specified dimension.",
+      "scope_and_credit": "The first paragraph of the Introduction defines positivity by preservation of the positive cone, and Equation Eight gives the subtraction map.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is allowed in the search, and the candidate is positive since the shift is strictly less than the dimension.",
+      "clause": "greatest-parameter",
+      "conclusion": "IsGreatest requires the dimension minus the shift to belong to the set and to bound each of its members from above.",
+      "definitions": "The set consists of exactly the nonnegative real parameters for which the subtraction map preserves positive semidefiniteness.",
+      "dependencies": "The conclusion uses the real order on parameters and the previously defined map, without relying on a stronger optimality property.",
+      "hypotheses": "Membership imposes both nonnegativity and positivity. The dimension and shift meet the initial restrictions.",
+      "nonvacuity": "The domain includes dimension six and shift three with a normalized pure direction. Membership at the proposed value is part of the requested conclusion.",
+      "quantifiers": "For every allowed dimension, shift and pole direction, the upper-bound test ranges over every admissible nonnegative real parameter.",
+      "scope_and_credit": "The maximum is defined on page two before Fact One Point One. The two numbered pole formulas identify its proposed exact value.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "38c9c2e414af10f2053b580ad85685149eb4b8cc612c070468027231893967e0",
+  "repository": "lean4human/L4H-20261211-055708-621B-FourierPoleThresholdWhenGreatestCommonDivisorIsThree",
+  "reviewer_operation": "site-review-Tdefpr1-TX9H2v7gjAHbx0ZI5COIgkJBcwrLuCXhW3c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper states the pole equality with its own condition in Equation Twelve on page three, and repeats it in Equation Thirty-Five on page seven. The statement uses the natural range and cyclic matrix definition from Equations Three through Five, the rank one Hadamard product and greatest nonnegative positivity parameter from page two, and the normalized complex coefficient pair and Fourier vectors from page three. The eight manuscript excerpts and Lean fragments cover the parameter domain, modes, pure-direction condition, cyclic shift and projection, map formula, Hadamard term, positive cone test and greatest element. The source defines the threshold as a largest parameter, so the target includes both attainment and the upper bound. The general interval and equal modulus equality have separate scopes in the paper.",
+  "source_digest": "a8e76d03e159c2f93dce5ffd63a66b0163d8b03f68c630e016e45137603b6854",
+  "target_id": "proposition"
+}

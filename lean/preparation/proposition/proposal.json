@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of natural numbers $n,k$ with $1\\le k<n$ and $\\gcd(n,k)=3$",
+      "id": "parameters",
+      "lean_fragment": "  ∀ (n k : ℕ) (_hk : 1 ≤ k) (hkn : k < n), Nat.gcd n k = 3 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n(v_r)_j=\\frac{\\exp(2\\pi\\mathrm{i}rj/3)}{\\sqrt n}\n\\qquad (r\\in\\{1,2\\},\\ 0\\le j<n).\n$$",
+      "id": "fourier-modes",
+      "lean_fragment": "      let fourier (r : ℕ) (j : Fin n) : ℂ :=\n        Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (r : ℂ) * ((j : ℕ) : ℂ) / 3) /\n          (Real.sqrt (n : ℝ) : ℂ)\n      let v (j : Fin n) : ℂ := α * fourier 1 j + β * fourier 2 j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $\\alpha,\\beta\\in\\mathbb C$ with $|\\alpha|^2+|\\beta|^2=1$ and $\\alpha=0$ or $\\beta=0$, put $v=\\alpha v_1+\\beta v_2$.",
+      "id": "pure-direction",
+      "lean_fragment": "    ∀ α β : ℂ, ‖α‖ ^ 2 + ‖β‖ ^ 2 = 1 → (α = 0 ∨ β = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On $M_n(\\mathbb C)$, let $\\varepsilon$ be the projection onto the diagonal and let $S$ be the cyclic shift $Se_j=e_{j+1\\bmod n}$ of the standard basis.",
+      "id": "shift-and-diagonal",
+      "lean_fragment": "      letI : NeZero n := ⟨ne_of_gt (lt_of_le_of_lt (Nat.zero_le k) hkn)⟩\n      let shift : Matrix (Fin n) (Fin n) ℂ :=\n        Matrix.of fun i j => if i = j + 1 then 1 else 0\n      let diagonalPart (X : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ :=\n        Matrix.diagonal fun i => X i i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\tau_{n,k}(X)=(n-k)\\varepsilon(X)+\\sum_{t=1}^{k}\\varepsilon\\bigl(S^t X(S^t)^*\\bigr)-X,",
+      "id": "positive-map-family",
+      "lean_fragment": "      let tau (X : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ :=\n        ((n : ℂ) - (k : ℂ)) • diagonalPart X +\n          Finset.sum (Finset.Icc 1 k) (fun i =>\n            diagonalPart ((shift ^ i) * X * Matrix.conjTranspose (shift ^ i))) - X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "H_v(X)=(vv^*)\\circ X,\n$$\nwhere $\\circ$ denotes the entrywise Hadamard product.",
+      "id": "hadamard-term",
+      "lean_fragment": "      let hadamard (X : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ :=\n        Matrix.hadamard (Matrix.vecMulVec v (star v)) X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A map is positive if it sends every positive semidefinite matrix to a positive semidefinite matrix.",
+      "id": "positivity-test",
+      "lean_fragment": "          ∀ X : Matrix (Fin n) (Fin n) ℂ, X.PosSemidef →\n            (tau X - (lam : ℂ) • hadamard X).PosSemidef}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjectured value $n-k$ must itself make the map positive and bound every other nonnegative parameter that makes the map positive.",
+      "id": "greatest-parameter",
+      "lean_fragment": "      IsGreatest\n        {lam : ℝ | 0 ≤ lam ∧\n          ∀ X : Matrix (Fin n) (Fin n) ℂ, X.PosSemidef →\n            (tau X - (lam : ℂ) • hadamard X).PosSemidef}\n        ((n : ℝ) - (k : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3bc334ec08e895de5d65406668ec64487bcf5ca5",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition asks whether the dimension minus the shift is the largest admissible real subtraction parameter in each pure direction. It requires positivity at that parameter and an upper bound for every admissible nonnegative parameter.",
+      "credit": "Anindita Bera, Gniewomir Sarbicki and Dariusz Chruściński posed the pole assertion in Equation Twelve of Conjecture Two in the first version of their 2023 preprint. They repeated it in Equation Thirty-Five of Conjecture Three.",
+      "motivation": "Subtracting a rank one Hadamard map from a positive map can leave the result positive. When the dimension and shift have greatest common divisor three, the authors ask how far this subtraction can go along either of the two pure Fourier directions.",
+      "statement": "For every pair of natural numbers $n,k$ with $1\\le k<n$ and $\\gcd(n,k)=3$, let $v_1,v_2\\in\\mathbb C^n$ have coordinates\n$$\n(v_r)_j=\\frac{\\exp(2\\pi\\mathrm{i}rj/3)}{\\sqrt n}\n\\qquad (r\\in\\{1,2\\},\\ 0\\le j<n).\n$$\nFor every $\\alpha,\\beta\\in\\mathbb C$ with $|\\alpha|^2+|\\beta|^2=1$ and $\\alpha=0$ or $\\beta=0$, put $v=\\alpha v_1+\\beta v_2$. Is $n-k$ the greatest nonnegative real $\\lambda$ for which $\\tau_{n,k}-\\lambda H_v$ is positive?",
+      "title": "Bera–Sarbicki–Chruściński’s conjecture on the Fourier pole threshold when the greatest common divisor is three"
+    },
+    "zh": {
+      "contribution": "Lean 命题询问每个纯傅里叶方向上的最大减除参数是否等于矩阵维数减去移位参数。它要求这个值本身保持正性，并且给出所有保持正性的非负参数的上界。",
+      "credit": "Anindita Bera、Gniewomir Sarbicki 与 Dariusz Chruściński 在二〇二三年预印本第一版的猜想二式十二中提出极点断言，并在猜想三式三十五中重述。",
+      "motivation": "从正映射中减去秩一 Hadamard 映射后，结果仍可能保持正性。矩阵维数和移位参数的最大公约数为三时，原作者问在两个纯傅里叶方向上最多能减去多少。",
+      "statement": "对任意满足 $1\\le k<n$ 且 $\\gcd(n,k)=3$ 的自然数 $n,k$，定义向量 $v_1,v_2\\in\\mathbb C^n$，其坐标为\n$$\n(v_r)_j=\\frac{\\exp(2\\pi\\mathrm{i}rj/3)}{\\sqrt n}\n\\qquad (r\\in\\{1,2\\},\\ 0\\le j<n).\n$$\n对任意复数 $\\alpha,\\beta$，若 $|\\alpha|^2+|\\beta|^2=1$ 且满足 $\\alpha=0$ 或 $\\beta=0$，令 $v=\\alpha v_1+\\beta v_2$。使 $\\tau_{n,k}-\\lambda H_v$ 为正映射的最大非负实数 $\\lambda$ 是否等于 $n-k$？",
+      "title": "Bera、Sarbicki 与 Chruściński 关于最大公约数为三时傅里叶极点阈值的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-055708-621B-FourierPoleThresholdWhenGreatestCommonDivisorIsThree",
+  "review_scope": {
+    "boundary_cases": "The range excludes zero shift and zero dimension. The normalization leaves exactly one unit modulus coefficient at each pole, including all phases. Cyclic indices wrap at the final basis index, and zero is included in the parameter domain.",
+    "correspondence": {
+      "conclusion": "The dimension minus the shift is an element of the admissible set of nonnegative real parameters and is at least every member of that set.",
+      "correspondence": "The index type gives the exact residue range and wraps the shift modulo the dimension. The Lean matrix expression uses the paper’s forward shift convention, and the set in IsGreatest applies the positivity test to every positive semidefinite input.",
+      "definitions": "Equations Three through Eight fix the cyclically shifted diagonal terms, the rank one Hadamard map and the nonnegative subtraction parameter. Equations Ten and Eleven give the two normalized complex Fourier vectors.",
+      "hypotheses": "The dimension and shift are natural numbers with positive shift strictly below the dimension and greatest common divisor three. The two complex coefficients have squared moduli summing to one, and one coefficient is zero.",
+      "reviewer": "site-review-Tdefpr1-TX9H2v7gjAHbx0ZI5COIgkJBcwrLuCXhW3c",
+      "scope": "The numbered pole equality is the source obligation. The interval claim and the separately numbered equal modulus equality place conditions on other sets of coefficients and have their own locators.",
+      "source_statement": "The frozen statement records the assertion in Equation Twelve of Conjecture Two on page three of the first arXiv version. Equation Thirty-Five on page seven states the same conditional equality."
+    },
+    "dependencies": "The target imports Mathlib for the underlying matrix, scalar, and order operations. The frozen declaration states positivity directly on matrices and imports only Mathlib.",
+    "domains": "Matrices are square over the complex numbers, the cyclic and Fourier indices start at zero, coefficients are complex, and the optimization parameter is a nonnegative real number.",
+    "nonvacuity": "At dimension six and shift three, taking one coefficient to be one and the other zero gives a witness for either allowed branch. The conjecture requires attainment and maximality for each such allowed input.",
+    "preparer": "site-publication-3bc334ec08e895de5d65406668ec64487bcf5ca5",
+    "reviewer": "site-review-Tdefpr1-TX9H2v7gjAHbx0ZI5COIgkJBcwrLuCXhW3c",
+    "source_sha256": "a8e76d03e159c2f93dce5ffd63a66b0163d8b03f68c630e016e45137603b6854",
+    "target_digest": "ce63f05e539562134fe25d0aabe3b6e2c0d41df13a9748e1893a245a8e2cddf3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anindita Bera",
+      "Gniewomir Sarbicki",
+      "Dariusz Chruściński"
+    ],
+    "locator": "Page three, Introduction, Conjecture Two, Equation Twelve. The same pole assertion appears on page seven, Section Three, in Conjecture Three, Equation Thirty-Five.",
+    "path": "README.md",
+    "prior_credit": "Anindita Bera, Gniewomir Sarbicki and Dariusz Chruściński posed the pole assertion as part of Conjecture Two in the first version of their preprint and restated it in Conjecture Three.",
+    "revision": "3bc334ec08e895de5d65406668ec64487bcf5ca5",
+    "sha256": "a8e76d03e159c2f93dce5ffd63a66b0163d8b03f68c630e016e45137603b6854"
+  },
+  "source_digest": "a8e76d03e159c2f93dce5ffd63a66b0163d8b03f68c630e016e45137603b6854",
+  "sources": {
+    "README.md": {
+      "sha256": "a8e76d03e159c2f93dce5ffd63a66b0163d8b03f68c630e016e45137603b6854"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ) (_hk : 1 ≤ k) (hkn : k < n), Nat.gcd n k = 3 →\n    ∀ α β : ℂ, ‖α‖ ^ 2 + ‖β‖ ^ 2 = 1 → (α = 0 ∨ β = 0) →\n      letI : NeZero n := ⟨ne_of_gt (lt_of_le_of_lt (Nat.zero_le k) hkn)⟩\n      let shift : Matrix (Fin n) (Fin n) ℂ :=\n        Matrix.of fun i j => if i = j + 1 then 1 else 0\n      let diagonalPart (X : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ :=\n        Matrix.diagonal fun i => X i i\n      let tau (X : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ :=\n        ((n : ℂ) - (k : ℂ)) • diagonalPart X +\n          Finset.sum (Finset.Icc 1 k) (fun i =>\n            diagonalPart ((shift ^ i) * X * Matrix.conjTranspose (shift ^ i))) - X\n      let fourier (r : ℕ) (j : Fin n) : ℂ :=\n        Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (r : ℂ) * ((j : ℕ) : ℂ) / 3) /\n          (Real.sqrt (n : ℝ) : ℂ)\n      let v (j : Fin n) : ℂ := α * fourier 1 j + β * fourier 2 j\n      let hadamard (X : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ :=\n        Matrix.hadamard (Matrix.vecMulVec v (star v)) X\n      IsGreatest\n        {lam : ℝ | 0 ≤ lam ∧\n          ∀ X : Matrix (Fin n) (Fin n) ℂ, X.PosSemidef →\n            (tau X - (lam : ℂ) • hadamard X).PosSemidef}\n        ((n : ℝ) - (k : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "ce63f05e539562134fe25d0aabe3b6e2c0d41df13a9748e1893a245a8e2cddf3"
+  },
+  "target_id": "proposition"
+}

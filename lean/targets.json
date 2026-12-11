@@ -24,6 +24,30 @@
           "value": "该断言对每一组允许的矩阵维数和移位参数，给出两个纯傅里叶方向上仍能保持正性的最大减除参数。"
         }
       },
+      "review": {
+        "boundary_cases": "The range excludes zero shift and zero dimension. The normalization leaves exactly one unit modulus coefficient at each pole, including all phases. Cyclic indices wrap at the final basis index, and zero is included in the parameter domain.",
+        "correspondence": {
+          "conclusion": "The dimension minus the shift is an element of the admissible set of nonnegative real parameters and is at least every member of that set.",
+          "correspondence": "The index type gives the exact residue range and wraps the shift modulo the dimension. The Lean matrix expression uses the paper’s forward shift convention, and the set in IsGreatest applies the positivity test to every positive semidefinite input.",
+          "definitions": "Equations Three through Eight fix the cyclically shifted diagonal terms, the rank one Hadamard map and the nonnegative subtraction parameter. Equations Ten and Eleven give the two normalized complex Fourier vectors.",
+          "hypotheses": "The dimension and shift are natural numbers with positive shift strictly below the dimension and greatest common divisor three. The two complex coefficients have squared moduli summing to one, and one coefficient is zero.",
+          "reviewer": "site-review-Tdefpr1-TX9H2v7gjAHbx0ZI5COIgkJBcwrLuCXhW3c",
+          "scope": "The numbered pole equality is the source obligation. The interval claim and the separately numbered equal modulus equality place conditions on other sets of coefficients and have their own locators.",
+          "source_statement": "The frozen statement records the assertion in Equation Twelve of Conjecture Two on page three of the first arXiv version. Equation Thirty-Five on page seven states the same conditional equality."
+        },
+        "dependencies": "The target imports Mathlib for the underlying matrix, scalar, and order operations. The frozen declaration states positivity directly on matrices and imports only Mathlib.",
+        "domains": "Matrices are square over the complex numbers, the cyclic and Fourier indices start at zero, coefficients are complex, and the optimization parameter is a nonnegative real number.",
+        "evidence": {
+          "audit_sha256": "796262d36a261c79990909e56e0d1e30e8fa7b03f2a1da6c96727e4cf17b9d77",
+          "owner_pull_request": 1,
+          "proposal_sha256": "38c9c2e414af10f2053b580ad85685149eb4b8cc612c070468027231893967e0"
+        },
+        "nonvacuity": "At dimension six and shift three, taking one coefficient to be one and the other zero gives a witness for either allowed branch. The conjecture requires attainment and maximality for each such allowed input.",
+        "preparer": "site-publication-3bc334ec08e895de5d65406668ec64487bcf5ca5",
+        "reviewer": "site-review-Tdefpr1-TX9H2v7gjAHbx0ZI5COIgkJBcwrLuCXhW3c",
+        "source_sha256": "a8e76d03e159c2f93dce5ffd63a66b0163d8b03f68c630e016e45137603b6854",
+        "target_digest": "ce63f05e539562134fe25d0aabe3b6e2c0d41df13a9748e1893a245a8e2cddf3"
+      },
       "source": {
         "authors": [
           "Anindita Bera",
@@ -36,7 +60,7 @@
         "revision": "3bc334ec08e895de5d65406668ec64487bcf5ca5",
         "sha256": "a8e76d03e159c2f93dce5ffd63a66b0163d8b03f68c630e016e45137603b6854"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ce63f05e539562134fe25d0aabe3b6e2c0d41df13a9748e1893a245a8e2cddf3"
     }
   }

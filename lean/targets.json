@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-055708-621B-FourierPoleThresholdWhenGreatestCommonDivisorIsThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of natural numbers $n,k$ with $1\\le k<n$ and $\\gcd(n,k)=3$, let $v_1,v_2\\in\\mathbb C^n$ have coordinates\n$$\n(v_r)_j=\\frac{\\exp(2\\pi\\mathrm{i}rj/3)}{\\sqrt n}\n\\qquad (r\\in\\{1,2\\},\\ 0\\le j<n).\n$$\nFor every $\\alpha,\\beta\\in\\mathbb C$ with $|\\alpha|^2+|\\beta|^2=1$ and $\\alpha=0$ or $\\beta=0$, put $v=\\alpha v_1+\\beta v_2$. Is $n-k$ the greatest nonnegative real $\\lambda$ for which $\\tau_{n,k}-\\lambda H_v$ is positive?",
+          "title": "Bera–Sarbicki–Chruściński’s conjecture on the Fourier pole threshold when the greatest common divisor is three",
+          "value": "The assertion gives the exact largest subtraction parameter preserving positivity in each of the two pure Fourier directions for every allowed pair of dimensions and shifts."
+        },
+        "zh": {
+          "statement": "对任意满足 $1\\le k<n$ 且 $\\gcd(n,k)=3$ 的自然数 $n,k$，定义向量 $v_1,v_2\\in\\mathbb C^n$，其坐标为\n$$\n(v_r)_j=\\frac{\\exp(2\\pi\\mathrm{i}rj/3)}{\\sqrt n}\n\\qquad (r\\in\\{1,2\\},\\ 0\\le j<n).\n$$\n对任意复数 $\\alpha,\\beta$，若 $|\\alpha|^2+|\\beta|^2=1$ 且满足 $\\alpha=0$ 或 $\\beta=0$，令 $v=\\alpha v_1+\\beta v_2$。使 $\\tau_{n,k}-\\lambda H_v$ 为正映射的最大非负实数 $\\lambda$ 是否等于 $n-k$？",
+          "title": "Bera、Sarbicki 与 Chruściński 关于最大公约数为三时傅里叶极点阈值的猜想",
+          "value": "该断言对每一组允许的矩阵维数和移位参数，给出两个纯傅里叶方向上仍能保持正性的最大减除参数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anindita Bera",
+          "Gniewomir Sarbicki",
+          "Dariusz Chruściński"
+        ],
+        "locator": "Page three, Introduction, Conjecture Two, Equation Twelve. The same pole assertion appears on page seven, Section Three, in Conjecture Three, Equation Thirty-Five.",
+        "path": "README.md",
+        "prior_credit": "Anindita Bera, Gniewomir Sarbicki and Dariusz Chruściński posed the pole assertion as part of Conjecture Two in the first version of their preprint and restated it in Conjecture Three.",
+        "revision": "3bc334ec08e895de5d65406668ec64487bcf5ca5",
+        "sha256": "a8e76d03e159c2f93dce5ffd63a66b0163d8b03f68c630e016e45137603b6854"
+      },
+      "state": "preparing",
+      "target_digest": "ce63f05e539562134fe25d0aabe3b6e2c0d41df13a9748e1893a245a8e2cddf3"
+    }
+  }
 }
